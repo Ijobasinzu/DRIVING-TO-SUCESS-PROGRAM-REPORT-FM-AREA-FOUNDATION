@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driving to Success 2025 Annual Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 40px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { border-bottom: 4px solid #2563eb; padding-bottom: 20px; margin-bottom: 30px; display: flex; flex-direction: row; align-items: flex-start; gap: 30px; }
+        .header-logo { flex-shrink: 0; }
+        .header-logo img { height: 80px; width: auto; display: block; }
+        .header-text { flex-grow: 1; padding-top: 10px; }
+        h1 { color: #1e3a8a; font-size: 36px; margin-bottom: 10px; }
+        h2 { color: #2563eb; font-size: 24px; margin-top: 30px; margin-bottom: 15px; }
+        h3 { color: #1e3a8a; font-size: 20px; margin-top: 25px; margin-bottom: 10px; }
+        h4 { color: #2563eb; font-size: 16px; margin-top: 15px; margin-bottom: 8px; }
+        .subtitle { color: #64748b; font-size: 20px; margin-top: 5px; }
+        .organization { color: #94a3b8; font-size: 16px; margin-top: 10px; }
+        .executive-summary { background: #eff6ff; padding: 30px; border-radius: 8px; margin: 30px 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0; }
+        .stat-box { background: white; border: 2px solid #e2e8f0; padding: 20px; border-radius: 8px; text-align: center; }
+        .stat-number { font-size: 48px; font-weight: bold; margin-bottom: 10px; }
+        .stat-number.blue { color: #2563eb; }
+        .stat-number.green { color: #16a34a; }
+        .stat-number.purple { color: #9333ea; }
+        .stat-number.orange { color: #ea580c; }
+        .stat-label { font-size: 14px; color: #64748b; }
+        .content-section { margin: 30px 0; }
+        .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin: 30px 0; }
+        .chart-container { background: #f8fafc; padding: 20px; border-radius: 8px; }
+        .chart-title { text-align: center; font-weight: 600; margin-bottom: 15px; color: #1e3a8a; }
+        canvas { max-height: 300px; }
+        .success-story { padding: 25px; margin: 20px 0; border-radius: 8px; border-left: 5px solid; }
+        .success-story.green { background: #f0fdf4; border-left-color: #16a34a; }
+        .success-story.blue { background: #eff6ff; border-left-color: #2563eb; }
+        .success-story.purple { background: #faf5ff; border-left-color: #9333ea; }
+        .two-column { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin: 30px 0; }
+        .content-box { background: #f8fafc; padding: 25px; border-radius: 8px; }
+        .three-column { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 30px 0; }
+        ul { margin: 15px 0; padding-left: 25px; }
+        li { margin: 10px 0; }
+        .checkmark { color: #16a34a; font-weight: bold; margin-right: 8px; }
+        .bullet { color: #2563eb; font-weight: bold; margin-right: 8px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .text-right { text-align: right; }
+        .font-semibold { font-weight: 600; }
+        .partnership-box { background: #eff6ff; padding: 20px; border-radius: 8px; }
+        .conclusion { background: #1e40af; color: white; padding: 30px; border-radius: 8px; margin: 30px 0; }
+        .conclusion h2 { color: white; margin-top: 0; }
+        .footer { text-align: center; color: #64748b; font-size: 14px; border-top: 2px solid #e2e8f0; padding-top: 20px; margin-top: 40px; }
+        .footer p { margin: 5px 0; }
+        .goals-box { background: linear-gradient(to right, #eff6ff, #f0fdf4); padding: 25px; border-radius: 8px; margin: 20px 0; }
+        .arrow { color: #2563eb; font-weight: bold; margin-right: 8px; }
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            .header { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .header-logo img { height: 60px; }
+            .chart-grid, .two-column, .three-column { grid-template-columns: 1fr; }
+            h1 { font-size: 28px; }
+            h2 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-logo">
+                <img src="https://immigrantdevelopmentcenter.org/wp-content/uploads/2023/01/IDC-Logo.png" alt="IDC Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="header-text">
+                <h1>Driving to Success</h1>
+                <div class="subtitle">2025 Annual Program Report</div>
+                <div class="organization">Immigrant Development Center</div>
+            </div>
+        </div>
+
+        <div class="executive-summary">
+            <h2>Executive Summary</h2>
+            <p>
+                The 2025 Driving to Success program achieved remarkable outcomes in addressing transportation barriers 
+                for New Americans in the Fargo-Moorhead region. With generous support from FM Area Foundation's $10,000 
+                investment, the program focused exclusively on behind-the-wheel instruction, the most critical and 
+                cost-prohibitive barrier to licensing. We successfully served 33 participants through three cohorts, 
+                while approximately 20 individuals who completed intake remain on the waitlist for 2026 services.
+            </p>
+            <div class="stats-grid">
+                <div class="stat-box"><div class="stat-number blue">50+</div><div class="stat-label">Inquiries Received</div></div>
+                <div class="stat-box"><div class="stat-number green">33</div><div class="stat-label">Completed Training</div></div>
+                <div class="stat-box"><div class="stat-number purple">75%</div><div class="stat-label">Success Rate</div></div>
+                <div class="stat-box"><div class="stat-number orange">~20</div><div class="stat-label">On Waitlist</div></div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Program Overview</h2>
+            <p>The Driving to Success program addresses one of the most significant barriers to economic self-sufficiency for immigrant communities: transportation. In 2025, the program focused exclusively on behind-the-wheel instruction, the most expensive and difficult-to-access component of driver training. Operating three cohorts throughout the year, we partnered with Xcell Driving School to provide professional instruction with multilingual support.</p>
+            <p>Each participant received 6 hours of professional behind-the-wheel instruction at the full market rate of $395 per person, with FM Area Foundation's funding covering this critical expense. IDC supplemented the program with administrative support, interpreter services, and coordination costs from organizational resources.</p>
+            <p>The program received over 50 online inquiries through our intake system, with 33 participants completing training through scheduled cohorts. Approximately 20 individuals who completed intake remain on the waitlist for 2026 services. In partnership with Global Friends in Grand Forks, we extended our reach beyond the Fargo-Moorhead area, helping an additional 4 clients obtain their driver's licenses.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Participant Demographics</h2>
+            <div class="chart-grid">
+                <div class="chart-container"><div class="chart-title">Gender Distribution</div><canvas id="genderChart"></canvas><p style="text-align: center; margin-top: 10px; color: #64748b; font-size: 14px;">64% Female, 36% Male</p></div>
+                <div class="chart-container"><div class="chart-title">Geographic Distribution</div><canvas id="locationChart"></canvas></div>
+            </div>
+            <div class="chart-grid">
+                <div class="chart-container"><div class="chart-title">Age Distribution</div><canvas id="ageChart"></canvas></div>
+                <div class="chart-container"><div class="chart-title">Language Support Provided</div><canvas id="languageChart"></canvas></div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Program Structure and Delivery</h2>
+            <div class="content-box">
+                <div class="three-column">
+                    <div><h4>Cohort Model</h4><p style="font-size: 14px;">Three cohorts operated throughout 2025, allowing for structured scheduling with our driving school partner. Coordination around instructor availability required careful planning to accommodate both participant and instructor schedules.</p></div>
+                    <div><h4>Training Focus</h4><p style="font-size: 14px;">6 hours of behind-the-wheel instruction per participant through Xcell Driving School. The program concentrated resources on this most expensive barrier, with IDC providing supplemental support for interpretation and coordination.</p></div>
+                    <div><h4>Language Support</h4><p style="font-size: 14px;">Comprehensive multilingual services in Somali, Arabic, Swahili, Dari, Kurdish, and other languages funded through IDC's operational budget to ensure accessibility for all participants.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Success Stories</h2>
+            <div class="success-story green"><h4>From Abandonment to Independence</h4><p>A client who recently moved from Morocco on a fiancé visa found herself abandoned by her husband, who saw her empowerment as threatening. Referred to IDC by Job Service North Dakota, she received comprehensive support including immigration paperwork assistance and enrollment in Driving to Success. She passed her driver's test on the first attempt and secured employment with CVS. Her driver's license became the foundation for rebuilding her life independently, demonstrating how mobility enables economic self-sufficiency and personal empowerment.</p></div>
+            <div class="success-story blue"><h4>Single Mom Finds Stability</h4><p>A single mother who relocated from Arizona with a special needs child faced overwhelming challenges. Without a license, she couldn't purchase a car, making it nearly impossible to balance work schedules with her son's medical appointments and basic errands like grocery shopping. After completing 6 hours of behind-the-wheel training through Driving to Success, she obtained her license and Real ID. IDC helped her secure a reliable, affordable vehicle. Transportation independence transformed her life, enabling her to maintain employment, attend all medical appointments, and add a side gig for supplemental income.</p></div>
+            <div class="success-story purple"><h4>Overcoming Physical Barriers</h4><p>A participant with a hand disability had attempted to obtain her license multiple times without success, facing frustration at every turn. Our instructor from Xcell Driving School worked creatively to find adaptive solutions for her specific needs and went the extra mile by advocating for her at the DMV, helping staff understand her capabilities despite the disability. Through this personalized approach and dedicated support, she finally obtained her license. This success demonstrates how culturally competent, patient instruction combined with advocacy can overcome barriers that had previously seemed insurmountable.</p></div>
+        </div>
+
+        <div class="content-section">
+            <h2>Outcomes and Impact</h2>
+            <div class="two-column">
+                <div class="content-box"><h3>Quantitative Outcomes</h3><ul style="list-style: none; padding-left: 0;"><li><span class="checkmark">✓</span> 75% success rate in obtaining driver's licenses</li><li><span class="checkmark">✓</span> 25 participants obtained licenses through the program</li><li><span class="checkmark">✓</span> 33 individuals completed full behind-the-wheel training</li><li><span class="checkmark">✓</span> 50+ inquiries received through online intake system</li><li><span class="checkmark">✓</span> 4 additional clients served through Grand Forks partnership</li><li><span class="checkmark">✓</span> 198 hours of professional instruction delivered</li></ul></div>
+                <div class="content-box"><h3>Qualitative Outcomes</h3><ul style="list-style: none; padding-left: 0;"><li><span class="bullet">•</span> Increased employment opportunities and job security</li><li><span class="bullet">•</span> Improved access to healthcare and timely medical appointments</li><li><span class="bullet">•</span> Enhanced community participation and reduced isolation</li><li><span class="bullet">•</span> Additional income through gig economy opportunities</li><li><span class="bullet">•</span> Increased independence and confidence</li></ul></div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Financial Overview</h2>
+            <div class="content-box">
+                <div class="two-column">
+                    <div><h4>Program Investment</h4><table><tr><td>FM Area Foundation Grant</td><td class="text-right font-semibold">$10,000</td></tr><tr><td>IDC Supplemental Support</td><td class="text-right font-semibold">$3,035</td></tr><tr><td>Total Program Investment</td><td class="text-right font-semibold">$13,035</td></tr><tr><td>Cost per Licensed Driver</td><td class="text-right font-semibold">$521</td></tr></table></div>
+                    <div><h4>Fund Allocation</h4><table><tr><td>Behind-the-Wheel Instruction</td><td class="text-right font-semibold">$10,000</td></tr><tr><td>Program Coordination (IDC)</td><td class="text-right font-semibold">$2,035</td></tr><tr><td>Interpretation Services (IDC)</td><td class="text-right font-semibold">$1,000</td></tr><tr><td>Participants Served</td><td class="text-right font-semibold">33</td></tr></table><p style="font-size: 12px; color: #64748b; margin-top: 10px;">*Full market rate of $395 per participant paid to Xcell Driving School</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Strategic Partnerships</h2>
+            <p>The success of the 2025 Driving to Success program was made possible through strong community partnerships:</p>
+            <div class="three-column">
+                <div class="partnership-box"><h4>FM Area Foundation</h4><p style="font-size: 14px;">Primary funding partner providing $10,000 grant support</p></div>
+                <div class="partnership-box"><h4>Xcell Driving School</h4><p style="font-size: 14px;">Exclusive instruction partner delivering all 198 hours of behind-the-wheel training</p></div>
+                <div class="partnership-box"><h4>Global Friends</h4><p style="font-size: 14px;">Regional partnership serving 4 additional clients in Grand Forks</p></div>
+                <div class="partnership-box"><h4>Job Service ND</h4><p style="font-size: 14px;">Referral partner connecting clients to comprehensive services</p></div>
+                <div class="partnership-box"><h4>Fix It Forward</h4><p style="font-size: 14px;">Planned 2026 partnership for vehicle maintenance training component</p></div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Looking Forward: 2026 Goals</h2>
+            <div class="goals-box">
+                <p>Building on the success of 2025, the Driving to Success program aims to expand capacity and deepen impact:</p>
+                <ul style="list-style: none; padding-left: 0; margin-top: 15px;">
+                    <li><span class="arrow">→</span> Serve the 20 participants currently on waitlist from 2025</li>
+                    <li><span class="arrow">→</span> Partner with additional driving instructors to reduce scheduling constraints</li>
+                    <li><span class="arrow">→</span> Launch partnership with Fix It Forward to add first-level vehicle maintenance training</li>
+                    <li><span class="arrow">→</span> Connect participants with resources for obtaining low-cost, reliable vehicles</li>
+                    <li><span class="arrow">→</span> Expand regional partnerships to serve communities beyond Fargo-Moorhead</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="conclusion">
+            <h2>Conclusion</h2>
+            <p>The 2025 Driving to Success program demonstrated that removing transportation barriers creates transformative opportunities for New Americans. With a 75% success rate and 25 newly licensed drivers, the program proved that strategic investment in behind-the-wheel instruction—the most expensive barrier to licensing—directly enables economic self-sufficiency, community integration, and family stability. The partnership with FM Area Foundation made this impact possible. Working exclusively with Xcell Driving School allowed us to deliver consistent, quality instruction, though scheduling challenges highlighted the need for expanded instructor partnerships in 2026. Looking ahead, our planned collaboration with Fix It Forward will extend support beyond licensing to include vehicle maintenance skills and connections to affordable, reliable vehicles—completing the full spectrum of transportation independence.</p>
+        </div>
+
+        <div class="footer">
+            <p><strong>Immigrant Development Center</strong></p>
+            <p>725 Center Ave Ste 1, Moorhead, MN 56560</p>
+            <p>contact@immigrantdevelopmentcenter.org | (218) 284-8020</p>
+            <p>www.immigrantdevelopmentcenter.org</p>
+        </div>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('genderChart').getContext('2d'), { type: 'pie', data: { labels: ['Female', 'Male'], datasets: [{ data: [32, 18], backgroundColor: ['#0088FE', '#00C49F'] }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'bottom' } } } });
+        new Chart(document.getElementById('locationChart').getContext('2d'), { type: 'bar', data: { labels: ['Fargo', 'Moorhead', 'West Fargo'], datasets: [{ label: 'Participants', data: [32, 13, 5], backgroundColor: '#0088FE' }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
+        new Chart(document.getElementById('ageChart').getContext('2d'), { type: 'bar', data: { labels: ['16-25', '26-35', '36-45', '46-55', '56+'], datasets: [{ label: 'Participants', data: [8, 18, 16, 5, 3], backgroundColor: '#00C49F' }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } } });
+        new Chart(document.getElementById('languageChart').getContext('2d'), { type: 'bar', data: { labels: ['Somali', 'Arabic', 'Swahili', 'English', 'Dari', 'Other'], datasets: [{ label: 'Participants', data: [12, 10, 8, 8, 5, 7], backgroundColor: '#FFBB28' }] }, options: { indexAxis: 'y', responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } } });
+    </script>
+</body>
+</html>
